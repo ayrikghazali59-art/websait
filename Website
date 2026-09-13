@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AyrikDesign | فروشگاه پرامپت</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Vazirmatn,sans-serif;
+    background:#050505;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:700px;
+    height:700px;
+    top:-300px;
+    right:-250px;
+    background:radial-gradient(circle,
+        rgba(255,0,0,.20),
+        transparent 65%);
+    z-index:-2;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:600px;
+    height:600px;
+    bottom:-300px;
+    left:-250px;
+    background:radial-gradient(circle,
+        rgba(100,0,255,.12),
+        transparent 65%);
+    z-index:-2;
+}
+
+.grid{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    opacity:.35;
+
+    background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+
+    background-size:55px 55px;
+
+    mask-image:linear-gradient(
+        to bottom,
+        black,
+        transparent
+    );
+}
+
+/* NAVBAR */
+
+.navbar{
+    position:fixed;
+    top:18px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:92%;
+    max-width:1250px;
+    height:72px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 24px;
+
+    background:rgba(10,10,10,.72);
+    backdrop-filter:blur(22px);
+
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:22px;
+
+    z-index:1000;
+
+    box-shadow:
+        0 20px 70px rgba(0,0,0,.5);
+}
+
+.logo{
+    font-size:23px;
+    font-weight:900;
+}
+
+.logo span{
+    color:#ff1e1e;
+}
+
+.nav-links{
+    display:flex;
+    gap:28px;
+}
+
+.nav-links a{
+    color:#999;
+    text-decoration:none;
+    font-size:14px;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#fff;
+}
+
+.nav-order{
+    background:linear-gradient(
+        135deg,
+        #ff2525,
+        #8c0000
+    );
+
+    color:white;
+    text-decoration:none;
+
+    padding:11px 18px;
+    border-radius:12px;
+
+    font-size:13px;
+    font-weight:800;
+}
+
+/* HERO */
+
+.hero{
+    max-width:1400px;
+    min-height:850px;
+
+    margin:auto;
+
+    padding:160px 6% 80px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    gap:60px;
+}
+
+.hero-content{
+    width:55%;
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    padding:9px 15px;
+
+    color:#ff3737;
+
+    background:rgba(255,0,0,.07);
+
+    border:1px solid rgba(255,0,0,.25);
+
+    border-radius:50px;
+
+    font-size:13px;
+    font-weight:600;
+
+    margin-bottom:25px;
+}
+
+.badge::before{
+    content:"";
+
+    width:7px;
+    height:7px;
+
+    background:#ff2222;
+
+    border-radius:50%;
+
+    box-shadow:0 0 15px #ff2222;
+}
+
+.hero h1{
+    font-size:clamp(50px,6vw,86px);
+
+    line-height:1.05;
+
+    font-weight:900;
+
+    letter-spacing:-4px;
+}
+
+.hero h1 span{
+    color:#ff2222;
+}
+
+.hero-description{
+    max-width:620px;
+
+    color:#888;
+
+    font-size:16px;
+
+    line-height:2;
+
+    margin:25px 0 30px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.hero-btn{
+    padding:15px 25px;
+
+    border-radius:14px;
+
+    text-decoration:none;
+
+    font-weight:800;
+
+    transition:.3s;
+}
+
+.hero-btn.primary{
+    color:white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff2929,
+            #950000
+        );
+
+    box-shadow:
+        0 15px 40px rgba(255,0,0,.22);
+}
+
+.hero-btn.primary:hover{
+    transform:translateY(-4px);
+}
+
+.hero-btn.secondary{
+    color:#ddd;
+
+    background:#111;
+
+    border:1px solid #292929;
+}
+
+/* 3D PRODUCT */
+
+.hero-visual{
+    width:42%;
+    height:500px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    perspective:1200px;
+}
+
+.product-3d{
+    width:300px;
+    height:390px;
+
+    position:relative;
+
+    transform-style:preserve-3d;
+
+    animation:float 5s ease-in-out infinite;
+}
+
+.product-3d-card{
+    position:absolute;
+    inset:0;
+
+    border-radius:32px;
+
+    overflow:hidden;
+
+    background:#101010;
+
+    border:1px solid rgba(255,255,255,.13);
+
+    box-shadow:
+        35px 40px 90px rgba(0,0,0,.8),
+        inset 0 1px rgba(255,255,255,.08);
+
+    transform:
+        rotateY(-18deg)
+        rotateX(8deg);
+}
+
+.product-3d-card::before{
+    content:"";
+
+    position:absolute;
+
+    width:330px;
+    height:330px;
+
+    top:-150px;
+    right:-130px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,0,0,.55),
+            transparent 65%
+        );
+}
+
+.product-3d-card::after{
+    content:"";
+
+    position:absolute;
+
+    inset:15px;
+
+    border:1px solid rgba(255,255,255,.06);
+
+    border-radius:24px;
+}
+
+.hero-card-content{
+    position:absolute;
+    inset:35px;
+
+    z-index:2;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.hero-card-top{
+    color:#666;
+    font-size:11px;
+}
+
+.hero-card-title{
+    font-size:43px;
+    font-weight:900;
+}
+
+.hero-card-title span{
+    color:#ff2222;
+}
+
+.hero-card-bottom{
+    color:#666;
+    font-size:11px;
+}
+
+@keyframes float{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-22px);
+    }
+}
+
+/* STATS */
+
+.stats{
+    width:90%;
+    max-width:1150px;
+
+    margin:0 auto 110px;
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+
+    gap:18px;
+}
+
+.stat{
+    text-align:center;
+
+    padding:28px;
+
+    background:
+        rgba(255,255,255,.035);
+
+    border:1px solid rgba(255,255,255,.07);
+
+    border-radius:20px;
+
+    backdrop-filter:blur(15px);
+}
+
+.stat strong{
+    display:block;
+
+    font-size:30px;
+
+    color:#fff;
+}
+
+.stat span{
+    color:#777;
+
+    font-size:13px;
+}
+
+/* SECTION */
+
+.section{
+    width:90%;
+    max-width:1200px;
+
+    margin:0 auto 130px;
+}
+
+.section-title{
+    text-align:center;
+
+    margin-bottom:45px;
+}
+
+.section-title small{
+    color:#ff2525;
+
+    font-weight:800;
+}
+
+.section-title h2{
+    font-size:42px;
+
+    margin-top:8px;
+}
+
+.section-title p{
+    color:#777;
+
+    margin-top:8px;
+}
+
+/* PRODUCTS */
+
+.products{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:25px;
+}
+
+.product{
+    position:relative;
+
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.065),
+            rgba(255,255,255,.015)
+        );
+
+    border:1px solid rgba(255,255,255,.09);
+
+    border-radius:25px;
+
+    transform-style:preserve-3d;
+
+    transition:
+        transform .15s,
+        box-shadow .3s,
+        border-color .3s;
+}
+
+.product:hover{
+    border-color:rgba(255,0,0,.35);
+
+    box-shadow:
+        0 30px 70px rgba(0,0,0,.6),
+        0 0 40px rgba(255,0,0,.08);
+}
+
+.product-image{
+    position:relative;
+
+    height:270px;
+
+    background:#111;
+
+    overflow:hidden;
+}
+
+.product-image img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    transition:.5s;
+}
+
+.product:hover .product-image img{
+    transform:scale(1.07);
+}
+
+.product-label{
+    position:absolute;
+
+    top:15px;
+    right:15px;
+
+    padding:7px 12px;
+
+    background:rgba(0,0,0,.75);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:9px;
+
+    font-size:11px;
+
+    font-weight:800;
+}
+
+.product-info{
+    padding:23px;
+}
+
+.product-info h3{
+    font-size:20px;
+
+    margin-bottom:18px;
+}
+
+.product-bottom{
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:15px;
+}
+
+.price{
+    font-size:22px;
+
+    font-weight:900;
+
+    color:#fff;
+}
+
+.price span{
+    color:#777;
+
+    font-size:11px;
+
+    font-weight:500;
+}
+
+.order-button{
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    min-width:105px;
+
+    padding:12px 17px;
+
+    color:white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff2929,
+            #970000
+        );
+
+    text-decoration:none;
+
+    border-radius:11px;
+
+    font-size:13px;
+
+    font-weight:800;
+
+    box-shadow:
+        0 10px 25px rgba(255,0,0,.15);
+
+    transition:.3s;
+}
+
+.order-button:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 15px 30px rgba(255,0,0,.25);
+}
+
+/* GUIDE */
+
+.guide{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:18px;
+}
+
+.guide-card{
+    min-height:270px;
+
+    padding:28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #121212,
+            #090909
+        );
+
+    border:1px solid #222;
+
+    border-radius:23px;
+
+    transition:.3s;
+}
+
+.guide-card:hover{
+    transform:translateY(-8px);
+
+    border-color:#421414;
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.45);
+}
+
+.guide-number{
+    color:#ff2424;
+
+    font-size:12px;
+
+    font-weight:900;
+}
+
+.guide-icon{
+    width:58px;
+    height:58px;
+
+    margin:25px 0 18px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:17px;
+
+    background:rgba(255,0,0,.08);
+
+    border:1px solid rgba(255,0,0,.15);
+
+    font-size:25px;
+}
+
+.guide-card h3{
+    font-size:19px;
+
+    margin-bottom:10px;
+}
+
+.guide-card p{
+    color:#777;
+
+    font-size:13px;
+
+    line-height:2;
+}
+
+/* FLOW */
+
+.flow-box{
+    padding:60px;
+
+    border-radius:35px;
+
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(255,0,0,.15),
+            transparent 40%
+        ),
+        #0d0d0d;
+
+    border:1px solid #222;
+}
+
+.flow-box h2{
+    text-align:center;
+
+    font-size:38px;
+
+    margin-bottom:45px;
+}
+
+.flow{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:25px;
+}
+
+.flow-step{
+    text-align:center;
+}
+
+.flow-number{
+    width:55px;
+    height:55px;
+
+    margin:auto;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:#171717;
+
+    border:1px solid #333;
+
+    color:#ff2222;
+
+    font-weight:900;
+}
+
+.flow-step h3{
+    margin:15px 0 7px;
+}
+
+.flow-step p{
+    color:#777;
+
+    font-size:12px;
+
+    line-height:1.9;
+}
+
+/* FAQ */
+
+.faq{
+    max-width:850px;
+
+    margin:auto;
+}
+
+.faq-item{
+    background:#0d0d0d;
+
+    border:1px solid #202020;
+
+    border-radius:16px;
+
+    overflow:hidden;
+
+    margin-bottom:12px;
+}
+
+.faq-question{
+    padding:20px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:space-between;
+
+    cursor:pointer;
+
+    font-weight:700;
+}
+
+.faq-question span{
+    color:#ff2222;
+
+    font-size:20px;
+}
+
+.faq-answer{
+    max-height:0;
+
+    overflow:hidden;
+
+    color:#777;
+
+    line-height:2;
+
+    padding:0 20px;
+
+    transition:.4s;
+}
+
+.faq-item.active .faq-answer{
+    max-height:180px;
+
+    padding:
+        0 20px 20px;
+}
+
+/* CTA */
+
+.cta{
+    width:90%;
+    max-width:1100px;
+
+    margin:0 auto 100px;
+
+    padding:75px 30px;
+
+    text-align:center;
+
+    border-radius:35px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,0,0,.18),
+            transparent 60%
+        ),
+        #101010;
+
+    border:1px solid #252525;
+}
+
+.cta h2{
+    font-size:43px;
+}
+
+.cta p{
+    color:#777;
+
+    margin:15px 0 30px;
+}
+
+/* FOOTER */
+
+footer{
+    padding:45px 20px;
+
+    text-align:center;
+
+    color:#555;
+
+    border-top:1px solid #1d1d1d;
+}
+
+footer strong{
+    color:#aaa;
+}
+
+/* MOBILE */
+
+@media(max-width:1000px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero{
+        flex-direction:column;
+
+        text-align:center;
+    }
+
+    .hero-content,
+    .hero-visual{
+        width:100%;
+    }
+
+    .hero-description{
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+    }
+
+    .products{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .guide{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .flow{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+
+    .navbar{
+        height:65px;
+
+        padding:0 15px;
+    }
+
+    .nav-order{
+        padding:9px 12px;
+
+        font-size:11px;
+    }
+
+    .hero{
+        padding-top:140px;
+    }
+
+    .hero h1{
+        font-size:48px;
+    }
+
+    .hero-description{
+        font-size:14px;
+    }
+
+    .hero-visual{
+        height:420px;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .products{
+        grid-template-columns:1fr;
+    }
+
+    .guide{
+        grid-template-columns:1fr;
+    }
+
+    .flow{
+        grid-template-columns:1fr;
+    }
+
+    .flow-box{
+        padding:30px 20px;
+    }
+
+    .section-title h2{
+        font-size:32px;
+    }
+
+    .cta h2{
+        font-size:32px;
+    }
+
+    .product-image{
+        height:260px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="grid"></div>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        Ayrik<span>Design</span>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="#products">فروشگاه</a>
+
+        <a href="#guide">راهنما</a>
+
+        <a href="#flow">نحوه خرید</a>
+
+        <a href="#faq">سؤالات</a>
+
+    </div>
+
+    <a href="#products" class="nav-order">
+        مشاهده محصولات
+    </a>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            فروشگاه پرامپت AyrikDesign
+        </div>
+
+        <h1>
+            فقط تصویر را ببین،
+            <span>انتخاب کن.</span>
+        </h1>
+
+        <p class="hero-description">
+            مجموعه‌ای از تصاویر اختصاصی پرامپت‌های حرفه‌ای.
+            محصول موردنظر را انتخاب کن، سفارش بده و پس از
+            تأیید پرداخت، پرامپت خریداری‌شده را دریافت کن.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a
+                href="#products"
+                class="hero-btn primary">
+                🛒 مشاهده پرامپت‌ها
+            </a>
+
+            <a
+                href="#guide"
+                class="hero-btn secondary">
+                📖 راهنمای خرید
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+        <div class="product-3d">
+
+            <div class="product-3d-card">
+
+                <div class="hero-card-content">
+
+                    <div class="hero-card-top">
+                        AYRIKDESIGN
+                    </div>
+
+                    <div class="hero-card-title">
+                        AI<br>
+                        <span>PROMPT</span>
+                    </div>
+
+                    <div class="hero-card-bottom">
+                        PREMIUM COLLECTION
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section class="stats">
+
+    <div class="stat">
+        <strong>100K</strong>
+        <span>قیمت هر پرامپت</span>
+    </div>
+
+    <div class="stat">
+        <strong>4K</strong>
+        <span>نمایش تصاویر باکیفیت</span>
+    </div>
+
+    <div class="stat">
+        <strong>24/7</strong>
+        <span>ثبت سفارش از طریق بات</span>
+    </div>
+
+</section>
+
+
+<!-- PRODUCTS -->
+
+<section
+    class="section"
+    id="products">
+
+    <div class="section-title">
+
+        <small>PROMPT COLLECTION</small>
+
+        <h2>
+            پرامپت‌های موجود
+        </h2>
+
+        <p>
+            تصویر را انتخاب کن. جزئیات پرامپت نمایش داده نمی‌شود.
+        </p>
+
+    </div>
+
+
+    <div class="products">
+
+
+        <!-- PRODUCT 1 -->
+
+        <div class="product">
+
+            <div class="product-image">
+
+                <img
+                    src="prompt1.jpg"
+                    alt="محصول ۱">
+
+                <div class="product-label">
+                    ویژه
+                </div>
+
+            </div>
+
+            <div class="product-info">
+
+                <h3>
+                    پرامپت شماره ۰۱
+                </h3>
+
+                <div class="product-bottom">
+
+                    <div class="price">
+                        ۱۰۰,۰۰۰
+                        <span>تومان</span>
+                    </div>
+
+                    <a
+                        href="https://t.me/YOUR_PROMPT_BOT?start=prompt1"
+                        class="order-button"
+                        target="_blank">
+
+                        🛒 سفارش
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 2 -->
+
+        <div class="product">
+
+            <div class="product-image">
+
+                <img
+                    src="prompt2.jpg"
+                    alt="محصول ۲">
+
+            </div>
+
+            <div class="product-info">
+
+                <h3>
+                    پرامپت شماره ۰۲
+                </h3>
+
+                <div class="product-bottom">
+
+                    <div class="price">
+                        ۱۰۰,۰۰۰
+                        <span>تومان</span>
+                    </div>
+
+                    <a
+                        href="https://t.me/YOUR_PROMPT_BOT?start=prompt2"
+                        class="order-button"
+                        target="_blank">
+
+                        🛒 سفارش
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 3 -->
+
+        <div class="product">
+
+            <div class="product-image">
+
+                <img
+                    src="prompt3.jpg"
+                    alt="محصول ۳">
+
+            </div>
+
+            <div class="product-info">
+
+                <h3>
+                    پرامپت شماره ۰۳
+                </h3>
+
+                <div class="product-bottom">
+
+                    <div class="price">
+                        ۱۰۰,۰۰۰
+                        <span>تومان</span>
+                    </div>
+
+                    <a
+                        href="https://t.me/YOUR_PROMPT_BOT?start=prompt3"
+                        class="order-button"
+                        target="_blank">
+
+                        🛒 سفارش
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 4 -->
+
+        <div class="product">
+
+            <div class="product-image">
+
+                <img
+                    src="prompt4.jpg"
+                    alt="محصول ۴">
+
+            </div>
+
+            <div class="product-info">
+
+                <h3>
+                    پرامپت شماره ۰۴
+                </h3>
+
+                <div class="product-bottom">
+
+                    <div class="price">
+                        ۱۰۰,۰۰۰
+                        <span>تومان</span>
+                    </div>
+
+                    <a
+                        href="https://t.me/YOUR_PROMPT_BOT?start=prompt4"
+                        class="order-button"
+                        target="_blank">
+
+                        🛒 سفارش
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 5 -->
+
+        <div class="product">
+
+            <div class="product-image">
+
+                <img
+                    src="prompt5.jpg"
+                    alt="محصول ۵">
+
+            </div>
+
+            <div class="product-info">
+
+                <h3>
+                    پرامپت شماره ۰۵
+                </h3>
+
+                <div class="product-bottom">
+
+                    <div class="price">
+                        ۱۰۰,۰۰۰
+                        <span>تومان</span>
+                    </div>
+
+                    <a
+                        href="https://t.me/YOUR_PROMPT_BOT?start=prompt5"
+                        class="order-button"
+                        target="_blank">
+
+                        🛒 سفارش
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 6 -->
+
+        <div class="product">
+
+            <div class="product-image">
+
+                <img
+                    src="prompt6.jpg"
+                    alt="محصول ۶">
+
+                <div class="product-label">
+                    PREMIUM
+                </div>
+
+            </div>
+
+            <div class="product-info">
+
+                <h3>
+                    پرامپت شماره ۰۶
+                </h3>
+
+                <div class="product-bottom">
+
+                    <div class="price">
+                        ۱۰۰,۰۰۰
+                        <span>تومان</span>
+                    </div>
+
+                    <a
+                        href="https://t.me/YOUR_PROMPT_BOT?start=prompt6"
+                        class="order-button"
+                        target="_blank">
+
+                        🛒 سفارش
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- GUIDE -->
+
+<section
+    class="section"
+    id="guide">
+
+    <div class="section-title">
+
+        <small>HOW TO BUY</small>
+
+        <h2>
+            راهنمای خرید
+        </h2>
+
+        <p>
+            فقط تصویر محصول را می‌بینی و انتخاب می‌کنی.
+        </p>
+
+    </div>
+
+
+    <div class="guide">
+
+
+        <div class="guide-card">
+
+            <div class="guide-number">
+                01
+            </div>
+
+            <div class="guide-icon">
+                🖼️
+            </div>
+
+            <h3>
+                انتخاب تصویر
+            </h3>
+
+            <p>
+                تصاویر پرامپت‌های موجود را مشاهده کن
+                و محصول موردنظر خودت را انتخاب کن.
+            </p>
+
+        </div>
+
+
+        <div class="guide-card">
+
+            <div class="guide-number">
+                02
+            </div>
+
+            <div class="guide-icon">
+                🤖
+            </div>
+
+            <h3>
+                ورود به بات
+            </h3>
+
+            <p>
+                با زدن دکمه سفارش وارد بات اختصاصی
+                فروش پرامپت می‌شوی.
+            </p>
+
+        </div>
+
+
+        <div class="guide-card">
+
+            <div class="guide-number">
+                03
+            </div>
+
+            <div class="guide-icon">
+                💳
+            </div>
+
+            <h3>
+                پرداخت و ارسال رسید
+            </h3>
+
+            <p>
+                مبلغ ثابت هر پرامپت ۱۰۰ هزار تومان است.
+                پس از پرداخت، رسید را در بات ارسال کن.
+            </p>
+
+        </div>
+
+
+        <div class="guide-card">
+
+            <div class="guide-number">
+                04
+            </div>
+
+            <div class="guide-icon">
+                🔐
+            </div>
+
+            <h3>
+                تأیید و دریافت
+            </h3>
+
+            <p>
+                پس از تأیید رسید توسط مدیریت،
+                پرامپت خریداری‌شده برایت ارسال می‌شود.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FLOW -->
+
+<section
+    class="section"
+    id="flow">
+
+    <div class="flow-box">
+
+        <h2>
+            فرآیند خرید
+        </h2>
+
+        <div class="flow">
+
+
+            <div class="flow-step">
+
+                <div class="flow-number">
+                    1
+                </div>
+
+                <h3>
+                    انتخاب تصویر
+                </h3>
+
+                <p>
+                    فقط تصویر محصول را مشاهده می‌کنی.
+                </p>
+
+            </div>
+
+
+            <div class="flow-step">
+
+                <div class="flow-number">
+                    2
+                </div>
+
+                <h3>
+                    سفارش
+                </h3>
+
+                <p>
+                    با انتخاب سفارش وارد بات می‌شوی.
+                </p>
+
+            </div>
+
+
+            <div class="flow-step">
+
+                <div class="flow-number">
+                    3
+                </div>
+
+                <h3>
+                    پرداخت
+                </h3>
+
+                <p>
+                    مبلغ ۱۰۰ هزار تومان را پرداخت
+                    و رسید را ارسال می‌کنی.
+                </p>
+
+            </div>
+
+
+            <div class="flow-step">
+
+                <div class="flow-number">
+                    4
+                </div>
+
+                <h3>
+                    دریافت پرامپت
+                </h3>
+
+                <p>
+                    بعد از تأیید، سیستم پرامپت را
+                    برای مشتری ارسال می‌کند.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FAQ -->
+
+<section
+    class="section"
+    id="faq">
+
+    <div class="section-title">
+
+        <small>FAQ</small>
+
+        <h2>
+            سوالات متداول
+        </h2>
+
+    </div>
+
+
+    <div class="faq">
+
+
+        <div class="faq-item">
+
+            <div class="faq-question">
+                قیمت هر پرامپت چقدر است؟
+                <span>+</span>
+            </div>
+
+            <div class="faq-answer">
+                قیمت تمام پرامپت‌های موجود در فروشگاه
+                ۱۰۰ هزار تومان است.
+            </div>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <div class="faq-question">
+                آیا متن پرامپت قبل از خرید نمایش داده می‌شود؟
+                <span>+</span>
+            </div>
+
+            <div class="faq-answer">
+                خیر. قبل از خرید فقط تصویر محصول و اطلاعات
+                لازم برای سفارش نمایش داده می‌شود.
+            </div>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <div class="faq-question">
+                بعد از پرداخت چگونه پرامپت را دریافت می‌کنم؟
+                <span>+</span>
+            </div>
+
+            <div class="faq-answer">
+                رسید پرداخت را در بات ارسال می‌کنی.
+                پس از بررسی و تأیید مدیریت،
+                پرامپت خریداری‌شده برایت ارسال می‌شود.
+            </div>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <div class="faq-question">
+                آیا رسید توسط مدیریت بررسی می‌شود؟
+                <span>+</span>
+            </div>
+
+            <div class="faq-answer">
+                بله. ارسال پرامپت فقط پس از تأیید پرداخت انجام می‌شود.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta">
+
+    <h2>
+        پرامپتت را انتخاب کن.
+    </h2>
+
+    <p>
+        تصویر موردنظرت را انتخاب کن و سفارش را از طریق بات انجام بده.
+    </p>
+
+    <a
+        href="#products"
+        class="hero-btn primary">
+
+        🛒 مشاهده محصولات
+
+    </a>
+
+</section>
+
+
+<footer>
+
+    <strong>
+        AyrikDesign
+    </strong>
+
+    <br><br>
+
+    فروشگاه اختصاصی پرامپت‌های هوش مصنوعی
+
+</footer>
+
+
+<script>
+
+/* FAQ */
+
+document
+.querySelectorAll(".faq-question")
+.forEach(question => {
+
+    question.addEventListener(
+        "click",
+        () => {
+
+            const item =
+                question.parentElement;
+
+            item.classList.toggle("active");
+
+            const icon =
+                question.querySelector("span");
+
+            icon.textContent =
+                item.classList.contains("active")
+                ? "−"
+                : "+";
+        }
+    );
+
+});
+
+
+/* 3D CARD EFFECT */
+
+document
+.querySelectorAll(".product")
+.forEach(card => {
+
+    card.addEventListener(
+        "mousemove",
+        event => {
+
+            const rect =
+                card.getBoundingClientRect();
+
+            const x =
+                event.clientX - rect.left;
+
+            const y =
+                event.clientY - rect.top;
+
+            const centerX =
+                rect.width / 2;
+
+            const centerY =
+                rect.height / 2;
+
+            const rotateX =
+                (y - centerY) / 20;
+
+            const rotateY =
+                (centerX - x) / 20;
+
+            card.style.transform =
+                `perspective(900px)
+                 rotateX(${rotateX}deg)
+                 rotateY(${rotateY}deg)
+                 translateY(-8px)`;
+        }
+    );
+
+
+    card.addEventListener(
+        "mouseleave",
+        () => {
+
+            card.style.transform = "";
+
+        }
+    );
+
+});
+
+</script>
+
+</body>
+</html>
