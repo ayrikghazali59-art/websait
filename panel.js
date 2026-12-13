@@ -168,7 +168,7 @@
         : task.status === 'failed' ? { label: 'ناموفق', cls: 'warn' }
         : { label: task.status, cls: 'off' };
       var row = make('div', 'row');
-      row.appendChild(make('span', 'r-icon', '☑'));
+      row.appendChild(make('span', 'r-icon', task.status === 'failed' ? '✕' : task.status === 'running' ? '▶' : '☑'));
       var main = make('span', 'r-main');
       main.appendChild(make('span', 'r-title truncate', task.title || 'بدون عنوان'));
       var sub = make('span', 'r-sub');
