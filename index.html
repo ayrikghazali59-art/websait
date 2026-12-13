@@ -1,1 +1,614 @@
-<!doctype html><title>AYRIKDESIGN CLOUD</title>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>AYRIKDESIGN CLOUD — مرکز فرماندهی</title>
+<meta name="description" content="پنل خصوصی مدیریت عامل‌های هوش مصنوعی AyrikDesign">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070708;
+  --bg2:#0c0c0e;
+  --panel:rgba(18,18,21,.86);
+  --panel-solid:#131316;
+  --line:rgba(255,255,255,.085);
+  --line-soft:rgba(255,255,255,.055);
+  --text:#f4f4f6;
+  --muted:#8e8e99;
+  --muted2:#66666f;
+  --red:#ff2b2b;
+  --red-deep:#a30000;
+  --red-soft:rgba(255,43,43,.10);
+  --green:#3ddc97;
+  --amber:#f5b544;
+  --blue:#6ea8ff;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Vazirmatn,"Segoe UI",Tahoma,sans-serif;
+  font-size:14px;line-height:1.8;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+::selection{background:rgba(255,43,43,.35)}
+
+/* backdrop */
+.bg-grid{
+  position:fixed;inset:0;z-index:-2;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.35) 55%,transparent 100%);
+}
+.bg-glow{
+  position:fixed;z-index:-1;pointer-events:none;
+  width:760px;height:760px;top:-380px;right:-260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,30,30,.16),transparent 65%);
+}
+.bg-glow.two{top:auto;bottom:-420px;left:-300px;right:auto;width:680px;height:680px;background:radial-gradient(circle,rgba(120,0,0,.12),transparent 65%)}
+
+/* top bar */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px clamp(14px,3vw,30px);
+  background:rgba(7,7,8,.78);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border-bottom:1px solid var(--line-soft);
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{
+  width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;
+  font-weight:900;font-size:19px;color:#fff;
+  background:linear-gradient(145deg,#ff3a3a,#8b0000);
+  box-shadow:0 10px 26px rgba(255,30,30,.24),inset 0 1px rgba(255,255,255,.25);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.brand-text b{font-size:14px;font-weight:900;letter-spacing:.4px;white-space:nowrap}
+.brand-text b span{color:var(--red)}
+.brand-text small{color:var(--muted);font-size:10px;letter-spacing:.3px;white-space:nowrap}
+.top-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(255,255,255,.025);
+  color:var(--muted);font-size:10.5px;white-space:nowrap;
+}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 9px var(--amber)}
+.chip.private{color:#ffb4b4;border-color:rgba(255,43,43,.3);background:var(--red-soft)}
+.chip.private .dot{background:var(--red);box-shadow:0 0 9px var(--red)}
+.chip.live{color:#b9f5d9;border-color:rgba(61,220,151,.3);background:rgba(61,220,151,.06)}
+.chip.live .dot{background:var(--green);box-shadow:0 0 9px var(--green)}
+.chip.down{color:#ffb4b4;border-color:rgba(255,43,43,.3);background:var(--red-soft)}
+.chip.down .dot{background:var(--red);box-shadow:0 0 9px var(--red)}
+
+.agent-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;padding-top:10px;border-top:1px solid var(--line-soft)}
+.agent-meta span{font-size:9.5px;color:var(--muted2);background:rgba(255,255,255,.03);border:1px solid var(--line-soft);padding:3px 7px;border-radius:6px}
+.agent-meta b{color:var(--muted);font-weight:700}
+.report-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.report-title .r-title{font-size:12px}
+.report-body{margin-top:5px;color:var(--muted);font-size:10.5px;line-height:1.9}
+.rows .row .r-main{flex:1;min-width:0}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub-inline{color:var(--muted2);font-size:9.5px}
+
+/* shell */
+.shell{
+  display:grid;grid-template-columns:250px minmax(0,1fr);
+  gap:0;max-width:1500px;margin:0 auto;
+  min-height:calc(100vh - 71px);
+}
+.sidebar{
+  position:sticky;top:71px;align-self:start;
+  height:calc(100vh - 71px);
+  padding:22px 14px 18px;
+  border-left:1px solid var(--line-soft);
+  display:flex;flex-direction:column;gap:16px;
+}
+.side-label{font-size:9.5px;letter-spacing:1.4px;color:var(--muted2);padding:0 10px;text-transform:uppercase}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav button{
+  display:flex;align-items:center;gap:10px;width:100%;
+  border:1px solid transparent;background:transparent;color:var(--muted);
+  padding:10px 11px;border-radius:11px;text-align:right;font-size:12.5px;
+  transition:.18s ease;
+}
+.nav button .ico{width:18px;text-align:center;opacity:.85;font-size:13px}
+.nav button:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.nav button.active{
+  color:#fff;background:linear-gradient(90deg,rgba(255,43,43,.16),rgba(255,43,43,.03));
+  border-color:rgba(255,43,43,.25);
+}
+.nav button.active .ico{color:var(--red);opacity:1}
+.side-note{
+  margin-top:auto;padding:12px;border:1px dashed var(--line);border-radius:12px;
+  color:var(--muted);font-size:10px;line-height:1.9;background:rgba(255,255,255,.015);
+}
+.side-note b{display:block;color:#d8d8de;font-size:10.5px;margin-bottom:3px}
+
+/* main */
+main{padding:26px clamp(16px,3vw,34px) 48px;min-width:0}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.crumb{font-size:10px;color:var(--muted2);letter-spacing:.4px;margin-bottom:6px}
+.page-head h1{margin:0;font-size:clamp(20px,2.4vw,27px);font-weight:900;letter-spacing:-.4px}
+.page-head p{margin:6px 0 0;color:var(--muted);font-size:11.5px;max-width:640px}
+.view{display:none;animation:fade .25s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* cards */
+.grid{display:grid;gap:13px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:17px 18px;position:relative;overflow:hidden;
+}
+.card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.035),transparent 42%);
+}
+.stat .value{font-size:29px;font-weight:900;line-height:1.2;margin-bottom:1px;letter-spacing:-1px}
+.stat .value small{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0}
+.stat .label{color:var(--muted);font-size:11px}
+.stat .hint{margin-top:9px;font-size:9.5px;color:var(--muted2)}
+.card h3{margin:0 0 5px;font-size:13.5px;font-weight:800}
+.card p{margin:0;color:var(--muted);font-size:11px;line-height:1.9}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.avatar{
+  width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;
+  font-size:14px;font-weight:900;color:#ffd9d9;background:rgba(255,43,43,.12);
+  border:1px solid rgba(255,43,43,.22);
+}
+
+/* pills */
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 9px;border-radius:999px;font-size:9.5px;font-weight:600;white-space:nowrap;
+  border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.02);
+}
+.pill .dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.9}
+.pill.warn{color:var(--amber);border-color:rgba(245,181,68,.28);background:rgba(245,181,68,.06)}
+.pill.ready{color:var(--green);border-color:rgba(61,220,151,.28);background:rgba(61,220,151,.06)}
+.pill.off{color:var(--muted2)}
+.pill.info{color:var(--blue);border-color:rgba(110,168,255,.28);background:rgba(110,168,255,.06)}
+
+/* panels */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:13px}
+.panel:first-child{margin-top:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.panel-head h2{margin:0;font-size:14px;font-weight:800}
+.panel-head .sub{color:var(--muted);font-size:10.5px}
+.panel-foot{margin-top:12px;color:var(--muted2);font-size:10px}
+
+/* readiness */
+.ready-list{list-style:none;margin:0;padding:0}
+.ready-list li{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:12px}
+.ready-list li:last-child{border-bottom:0;padding-bottom:0}
+.ready-list .state{margin-right:auto;flex:none}
+.ready-list .step{
+  width:22px;height:22px;border-radius:7px;display:grid;place-items:center;flex:none;
+  font-size:10px;font-weight:800;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line);
+}
+.ready-list li.done .step{color:#071a12;background:var(--green);border-color:var(--green)}
+.ready-list li.done .title{color:#dcdce2}
+.ready-list .title{font-weight:600}
+.ready-list .desc{display:block;color:var(--muted2);font-size:10px;font-weight:400;margin-top:2px}
+
+.bar{height:7px;border-radius:99px;background:rgba(255,255,255,.055);overflow:hidden;margin:10px 0 8px}
+.bar span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--red-deep),var(--red));transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+
+/* tables / rows */
+.rows{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:12px}
+.row:last-child{border-bottom:0;padding-bottom:0}
+.row .r-icon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.035);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.row .r-main{min-width:0}
+.row .r-title{font-weight:600}
+.row .r-sub{color:var(--muted2);font-size:9.5px;margin-top:1px}
+.row .r-end{margin-right:auto;flex:none}
+.empty{
+  border:1px dashed var(--line);border-radius:13px;padding:30px 18px;text-align:center;color:var(--muted);
+  background:rgba(255,255,255,.012);
+}
+.empty .empty-ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin:0 auto 10px;background:rgba(255,255,255,.035);border:1px solid var(--line);font-size:17px;color:var(--muted2)}
+.empty b{display:block;color:#dedee4;font-size:12.5px;margin-bottom:4px}
+.empty p{margin:0;font-size:10.5px;line-height:1.9;max-width:460px;margin-inline:auto}
+
+/* connection rows */
+.conn-note{color:var(--muted2);font-size:9.5px;margin-top:6px}
+.split{display:grid;grid-template-columns:1.15fr .85fr;gap:13px}
+
+/* monitoring placeholder */
+.monitor-box{
+  display:grid;place-items:center;min-height:180px;border:1px dashed var(--line);border-radius:13px;
+  text-align:center;color:var(--muted);padding:24px;background:
+    repeating-linear-gradient(0deg,transparent 0 27px,rgba(255,255,255,.025) 27px 28px);
+}
+.monitor-box b{display:block;color:#dedee4;font-size:12.5px;margin-bottom:4px}
+.monitor-box p{margin:0;font-size:10.5px;max-width:430px}
+
+footer{
+  max-width:1500px;margin:0 auto;padding:18px clamp(16px,3vw,34px) 26px;
+  border-top:1px solid var(--line-soft);color:var(--muted2);font-size:9.5px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+footer b{color:var(--muted);font-weight:600}
+
+@media(max-width:1080px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;border-left:0;border-bottom:1px solid var(--line-soft);padding:12px 14px;gap:10px}
+  .side-label,.side-note{display:none}
+  .nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:3px;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav button{width:auto;white-space:nowrap;padding:8px 12px;font-size:11.5px}
+  main{padding-top:20px}
+}
+@media(max-width:620px){
+  .stats,.cards{grid-template-columns:1fr}
+  .topbar{padding:11px 14px}
+  .brand-text small{display:none}
+  .top-right .chip.version{display:none}
+}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="bg-glow two"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">A</div>
+    <div class="brand-text">
+      <b>AYRIK<span>DESIGN</span> CLOUD</b>
+      <small>One Control Center · Multiple Intelligent Agents</small>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="chip private"><span class="dot"></span>پنل خصوصی مدیر</span>
+    <span class="chip" id="live-chip"><span class="dot"></span><span id="live-text">اتصال به منبع داده…</span></span>
+    <span class="chip version">نسخه ۰.۳ · ۱۳ دسامبر ۲۰۲۶</span>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="side-label">مرکز فرماندهی</div>
+    <nav class="nav" aria-label="بخش‌های پنل">
+      <button class="active" data-view="overview" aria-selected="true"><span class="ico">▦</span>نمای کلی</button>
+      <button data-view="agents"><span class="ico">◈</span>عامل‌ها</button>
+      <button data-view="tasks"><span class="ico">☑</span>وظایف</button>
+      <button data-view="memory"><span class="ico">◉</span>حافظه</button>
+      <button data-view="connections"><span class="ico">⌁</span>اتصالات</button>
+      <button data-view="monitor"><span class="ico">◔</span>نظارت</button>
+      <button data-view="reports"><span class="ico">▤</span>گزارش‌ها</button>
+    </nav>
+    <div class="side-note">
+      <b>دسترسی محدود</b>
+      ورود فقط از طریق Cloudflare Access و با ایمیل مدیر انجام می‌شود. هیچ رمز، توکن یا داده‌ای در این صفحه ذخیره نشده است.
+    </div>
+  </aside>
+
+  <main>
+    <div class="page-head">
+      <div>
+        <div class="crumb">AYRIKDESIGN CLOUD / پنل مدیریتی</div>
+        <h1 id="page-title">نمای کلی</h1>
+        <p id="page-sub">وضعیت واقعی زیرساخت و تیم — بدون دادهٔ ساختگی.</p>
+      </div>
+      <div class="top-right">
+        <span class="pill info"><span class="dot"></span>میزبانی رایگان</span>
+        <span class="pill warn"><span class="dot"></span>هزینهٔ فعال: صفر</span>
+        <span class="pill" id="sync-chip">آخرین همگام‌سازی: —</span>
+      </div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section class="view active" id="view-overview">
+      <div class="grid stats">
+        <div class="card stat">
+          <div class="value" id="stat-agents">۵ <small>نقش</small></div>
+          <div class="label">عامل‌های تیم</div>
+          <div class="hint" id="stat-agents-hint">ساخته‌شده در AYRIK CORE</div>
+        </div>
+        <div class="card stat">
+          <div class="value" id="stat-tasks">۰</div>
+          <div class="label">وظایف در جریان</div>
+          <div class="hint" id="stat-tasks-hint">از دادهٔ زندهٔ تیم</div>
+        </div>
+        <div class="card stat">
+          <div class="value" id="stat-connections">۰</div>
+          <div class="label">اتصالات فعال</div>
+          <div class="hint">پنل به دادهٔ اصلی وصل است</div>
+        </div>
+        <div class="card stat">
+          <div class="value" id="stat-reports">۰</div>
+          <div class="label">گزارش‌های ۲۴ ساعت</div>
+          <div class="hint" id="stat-reports-hint">بدون گزارش ثبت‌شده</div>
+        </div>
+      </div>
+
+      <div class="split" style="margin-top:13px">
+        <div class="panel" style="margin-top:0">
+          <div class="panel-head">
+            <h2>مسیر آماده‌سازی</h2>
+            <span class="sub">۴ از ۷ مرحله</span>
+          </div>
+          <div class="bar"><span id="progress"></span></div>
+          <div class="progress-meta"><span>تیم ساخته شد و پنل به دادهٔ واقعی وصل است</span><span>۵۷٪</span></div>
+          <ul class="ready-list">
+            <li class="done">
+              <span class="step">✓</span>
+              <span class="title">رابط پنل خصوصی<span class="desc">همین صفحه؛ جایگزین کامل محتوای قبلی سایت</span></span>
+              <span class="state pill ready"><span class="dot"></span>آماده</span>
+            </li>
+            <li class="done">
+              <span class="step">✓</span>
+              <span class="title">پشتیبان نسخهٔ قبلی<span class="desc">فایل اصلی بدون تغییر در پوشهٔ backup پروژه</span></span>
+              <span class="state pill ready"><span class="dot"></span>انجام شد</span>
+            </li>
+            <li class="done">
+              <span class="step">✓</span>
+              <span class="title">ساخت پنج عامل AYRIK CORE<span class="desc">Chief، Research، Executive، Business و AyrikDesign Support</span></span>
+              <span class="state pill ready"><span class="dot"></span>ساخته شد</span>
+            </li>
+            <li class="done">
+              <span class="step">✓</span>
+              <span class="title">پل دادهٔ زندهٔ پنل<span class="desc">خواندن فقط‌خواندنی وضعیت، وظایف و گزارش‌ها از OpenMausBot</span></span>
+              <span class="state pill ready"><span class="dot"></span>فعال محلی</span>
+            </li>
+            <li>
+              <span class="step">۵</span>
+              <span class="title">حفاظت با Cloudflare Access<span class="desc">نیازمند حساب Cloudflare و دامنهٔ AyrikDesign</span></span>
+              <span class="state pill warn"><span class="dot"></span>در انتظار</span>
+            </li>
+            <li>
+              <span class="step">۶</span>
+              <span class="title">سرور اختصاصی (VPS)<span class="desc">Oracle Always Free — بدون هزینه</span></span>
+              <span class="state pill warn"><span class="dot"></span>در انتظار</span>
+            </li>
+            <li>
+              <span class="step">۷</span>
+              <span class="title">اتصال تلگرام، سپس اینستاگرام<span class="desc">کانال‌های ارتباط با مشتریان</span></span>
+              <span class="state pill off"><span class="dot"></span>پس از انتشار</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel" style="margin-top:0">
+          <div class="panel-head">
+            <h2>سیاست این نسخه</h2>
+            <span class="pill private"><span class="dot"></span>خصوصی</span>
+          </div>
+          <div class="rows">
+            <div class="row">
+              <span class="r-icon">⌂</span>
+              <span class="r-main"><span class="r-title">فقط برای مدیر</span><span class="r-sub">هیچ بخش عمومی یا مشتری‌محور باقی نمانده است</span></span>
+            </div>
+            <div class="row">
+              <span class="r-icon">⌘</span>
+              <span class="r-main"><span class="r-title">بدون هزینه</span><span class="r-sub">بدون سرویس پولی، افزونه یا اشتراک</span></span>
+            </div>
+            <div class="row">
+              <span class="r-icon">⚿</span>
+              <span class="r-main"><span class="r-title">بدون رمز در فایل</span><span class="r-sub">احراز هویت در لبهٔ Cloudflare انجام می‌شود</span></span>
+            </div>
+            <div class="row">
+              <span class="r-icon">◫</span>
+              <span class="r-main"><span class="r-title">دادهٔ واقعی، بدون ساختگی</span><span class="r-sub">نام، وضعیت، وظایف و گزارش‌ها از OpenMausBot خوانده می‌شوند</span></span>
+            </div>
+            <div class="row">
+              <span class="r-icon">◷</span>
+              <span class="r-main"><span class="r-title">بدون تغییر بیرونی</span><span class="r-sub">هیچ تغییری در GitHub، دامنه یا Cloudflare اعمال نشده</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENTS -->
+    <section class="view" id="view-agents">
+      <div class="panel" style="margin-top:0">
+        <div class="panel-head">
+          <h2>تیم هوشمند</h2>
+          <span class="sub">۵ نقش تعریف‌شده · ۰ فعال</span>
+        </div>
+        <div class="grid cards" id="agents-grid">
+          <div class="card">
+            <div class="card-top">
+              <div class="avatar">م</div>
+              <span class="pill ready"><span class="dot"></span>ساخته شد</span>
+            </div>
+            <h3>مدیر اصلی · Chief</h3>
+            <p>تقسیم وظایف، هماهنگی عامل‌ها، نظارت بر اجرا و ارائهٔ گزارش نهایی به مدیر.</p>
+          </div>
+          <div class="card">
+            <div class="card-top">
+              <div class="avatar">پ</div>
+              <span class="pill ready"><span class="dot"></span>ساخته شد</span>
+            </div>
+            <h3>پژوهشگر · Research</h3>
+            <p>جست‌وجو، بررسی منابع، تحلیل بازار و آماده‌سازی خلاصه‌های دقیق و قابل استناد.</p>
+          </div>
+          <div class="card">
+            <div class="card-top">
+              <div class="avatar">ا</div>
+              <span class="pill ready"><span class="dot"></span>ساخته شد</span>
+            </div>
+            <h3>اجرایی · Executive</h3>
+            <p>زمان‌بندی، پیگیری وظایف، مدیریت روتین‌ها و ارسال گزارش روزانهٔ وضعیت.</p>
+          </div>
+          <div class="card">
+            <div class="card-top">
+              <div class="avatar">ت</div>
+              <span class="pill ready"><span class="dot"></span>ساخته شد</span>
+            </div>
+            <h3>تجاری · Business</h3>
+            <p>شناسایی فرصت‌ها، تحلیل پروژه‌ها و برنامه‌ریزی مسیرهای درآمدی AyrikDesign.</p>
+          </div>
+          <div class="card">
+            <div class="card-top">
+              <div class="avatar">پ</div>
+              <span class="pill ready"><span class="dot"></span>ساخته شد</span>
+            </div>
+            <h3>پشتیبانی AyrikDesign</h3>
+            <p>پاسخ‌گویی فارسی به مشتریان با قیمت‌های مصوب، ثبت سفارش و ارجاع موارد خاص به مدیر.</p>
+          </div>
+          <div class="card" style="border-style:dashed;background:rgba(255,255,255,.012)">
+            <div class="card-top">
+              <div class="avatar" style="background:rgba(255,255,255,.04);border-color:var(--line);color:var(--muted)">+</div>
+              <span class="pill off"><span class="dot"></span>غیرفعال</span>
+            </div>
+            <h3>افزودن عامل</h3>
+            <p>پس از اتصال سرور، نقش‌های جدید از همین پنل تعریف و به تیم اضافه می‌شوند.</p>
+          </div>
+        </div>
+        <div class="panel-foot" id="agents-foot">پنج عامل در AYRIK CORE ساخته شده‌اند. وضعیت و آمار هر عامل از دادهٔ واقعی OpenMausBot خوانده می‌شود.</div>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section class="view" id="view-tasks">
+      <div class="panel" style="margin-top:0">
+        <div class="panel-head">
+          <h2>مدیریت وظایف</h2>
+          <span class="sub" id="tasks-sub">در حال خواندن از منبع داده…</span>
+        </div>
+        <div id="tasks-live">
+          <div class="empty">
+            <div class="empty-ico">☑</div>
+            <b>هیچ وظیفه‌ای ثبت نشده است</b>
+            <p>وظایف واگذارشده به عامل‌ها و نتیجهٔ هر اجرا از دادهٔ واقعی OpenMausBot در همین بخش نمایش داده می‌شود.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMORY -->
+    <section class="view" id="view-memory">
+      <div class="panel" style="margin-top:0">
+        <div class="panel-head">
+          <h2>مدیریت حافظه</h2>
+          <span class="sub" id="memory-sub">در حال خواندن از منبع داده…</span>
+        </div>
+        <div class="rows" id="memory-list">
+          <div class="row">
+            <span class="r-icon">◉</span>
+            <span class="r-main"><span class="r-title">حافظهٔ تیم</span><span class="r-sub">یادداشت‌های مشترک تیم: افراد، تصمیم‌ها و اصطلاحات</span></span>
+            <span class="r-end pill warn"><span class="dot"></span>بدون داده</span>
+          </div>
+          <div class="row">
+            <span class="r-icon">◍</span>
+            <span class="r-main"><span class="r-title">حافظهٔ خصوصی عامل‌ها</span><span class="r-sub">پروندهٔ بلندمدت هر عامل، جدا از بقیه</span></span>
+            <span class="r-end pill warn"><span class="dot"></span>بدون داده</span>
+          </div>
+        </div>
+        <div class="panel-foot">این پنل فقط شمار فایل‌ها و حجم حافظه را می‌خواند؛ متن حافظهٔ خصوصی نمایش داده نمی‌شود.</div>
+      </div>
+    </section>
+
+    <!-- CONNECTIONS -->
+    <section class="view" id="view-connections">
+      <div class="panel" style="margin-top:0">
+        <div class="panel-head">
+          <h2>اتصالات</h2>
+          <span class="sub" id="connections-sub">در حال بررسی…</span>
+        </div>
+        <div class="rows">
+          <div class="row" id="conn-api">
+            <span class="r-icon">⌁</span>
+            <span class="r-main"><span class="r-title">پل دادهٔ زنده · OpenMausBot</span><span class="r-sub">وضعیت و وظایف عامل‌ها، فقط‌خواندنی</span></span>
+            <span class="r-end pill off"><span class="dot"></span>در حال اتصال</span>
+          </div>
+          <div class="row">
+            <span class="r-icon">▣</span>
+            <span class="r-main"><span class="r-title">سرور اختصاصی · Oracle Always Free</span><span class="r-sub">میزبان عامل‌ها، روتین‌ها و حافظه</span></span>
+            <span class="r-end pill warn"><span class="dot"></span>در انتظار ساخت</span>
+          </div>
+          <div class="row">
+            <span class="r-icon">✈</span>
+            <span class="r-main"><span class="r-title">تلگرام · بات AyrikDesign</span><span class="r-sub">کانال اصلی ارتباط با مشتریان</span></span>
+            <span class="r-end pill off"><span class="dot"></span>پس از سرور</span>
+          </div>
+          <div class="row">
+            <span class="r-icon">◎</span>
+            <span class="r-main"><span class="r-title">اینستاگرام · ayri.kdesign08</span><span class="r-sub">پس از تأیید تلگرام فعال می‌شود</span></span>
+            <span class="r-end pill off"><span class="dot"></span>پس از تلگرام</span>
+          </div>
+          <div class="row">
+            <span class="r-icon">⚿</span>
+            <span class="r-main"><span class="r-title">Cloudflare Access</span><span class="r-sub">ورود اختصاصی مدیر به این پنل</span></span>
+            <span class="r-end pill warn"><span class="dot"></span>در انتظار دامنه</span>
+          </div>
+          <div class="row">
+            <span class="r-icon">⌥</span>
+            <span class="r-main"><span class="r-title">مخزن پروژه · GitHub</span><span class="r-sub">بدون push یا تغییر؛ فقط نسخهٔ محلی به‌روز شد</span></span>
+            <span class="r-end pill info"><span class="dot"></span>بدون تغییر</span>
+          </div>
+        </div>
+        <div class="conn-note">هیچ کلید، توکن یا حساب کاربری در این فایل قرار ندارد. اتصال‌ها از تنظیمات سرور و اپ اصلی انجام می‌شوند، نه از داخل HTML.</div>
+      </div>
+    </section>
+
+    <!-- MONITOR -->
+    <section class="view" id="view-monitor">
+      <div class="panel" style="margin-top:0">
+        <div class="panel-head">
+          <h2>مرکز نظارت</h2>
+          <span class="sub" id="monitor-sub">در حال خواندن از منبع داده…</span>
+        </div>
+        <div class="monitor-box" id="monitor-box">
+          <div>
+            <b>در انتظار اتصال به منبع داده</b>
+            <p>وقتی پل داده فعال باشد، سلامت پایگاه‌داده، وظایف در جریان و خطاهای ۲۴ ساعت گذشته اینجا نمایش داده می‌شود.</p>
+          </div>
+        </div>
+        <div class="rows" style="margin-top:12px">
+          <div class="row"><span class="r-icon">◔</span><span class="r-main"><span class="r-title">سلامت منبع داده</span><span class="r-sub">اتصال به OpenMausBot</span></span><span class="r-end pill off" id="mon-db">—</span></div>
+          <div class="row"><span class="r-icon">◔</span><span class="r-main"><span class="r-title">وظایف در حال اجرا</span><span class="r-sub">واگذاری‌های فعال تیم</span></span><span class="r-end pill off" id="mon-open">—</span></div>
+          <div class="row"><span class="r-icon">◔</span><span class="r-main"><span class="r-title">خطاهای ۲۴ ساعت گذشته</span><span class="r-sub">اجراهای ناموفق تیم</span></span><span class="r-end pill off" id="mon-failed">—</span></div>
+          <div class="row"><span class="r-icon">◔</span><span class="r-main"><span class="r-title">آخرین همگام‌سازی</span><span class="r-sub">زمان خواندن دادهٔ واقعی</span></span><span class="r-end pill off" id="mon-sync">—</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="view" id="view-reports">
+      <div class="panel" style="margin-top:0">
+        <div class="panel-head">
+          <h2>گزارش‌ها</h2>
+          <span class="sub" id="reports-sub">در حال خواندن از منبع داده…</span>
+        </div>
+        <div id="reports-live">
+          <div class="empty">
+            <div class="empty-ico">▤</div>
+            <b>گزارشی وجود ندارد</b>
+            <p>گزارش‌های مدیریتی عامل‌ها از دادهٔ واقعی OpenMausBot در این بخش جمع می‌شوند.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <span><b>AYRIKDESIGN CLOUD</b> · One Control Center. Multiple Intelligent Agents.</span>
+  <span id="footer-source">پنل خصوصی · منبع داده: OpenMausBot</span>
+</footer>
+
+<script src="panel.js" defer></script>
+</body>
+</html>
